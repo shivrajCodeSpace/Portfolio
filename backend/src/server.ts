@@ -86,6 +86,7 @@ type Database = {
 
 const app = express();
 const PORT = Number(process.env.PORT) || 5000;
+const PORT_WAS_EXPLICIT = Boolean(process.env.PORT);
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'admin123';
 const adminToken = process.env.ADMIN_TOKEN || crypto.randomBytes(32).toString('hex');
 const DATA_DIR = path.join(__dirname, '..', 'data');
@@ -417,6 +418,22 @@ app.post('/api/contact', (req: Request, res: Response) => {
   res.status(201).json({ success: true, message: 'Message received successfully.' });
 });
 
-app.listen(PORT, () => {
-  console.log(`Backend running on port ${PORT}`);
-});
+const startServer = (port: number, attempts = 0) => {
+  const server = app.listen(port, () => {
+    console.log(`Backend running on port ${port}`);
+  });
+
+  server.on('error', (error: NodeJS.ErrnoException) => {
+    if (error.code === 'EADDRINUSE' && !PORT_WAS_EXPLICIT && attempts < 50) {
+      const nextPort = port + 1;
+      console.warn(`Backend port ${port} is busy. Trying ${nextPort} instead.`);
+      startServer(nextPort, attempts + 1);
+      return;
+    }
+
+    console.error(`Could not start backend on port ${port}.`, error);
+    process.exit(1);
+  });
+};
+
+startServer(PORT);
