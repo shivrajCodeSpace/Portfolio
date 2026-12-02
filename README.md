@@ -97,3 +97,15 @@ The project is now in a strong MVP stage with:
 - Add database integration instead of JSON file storage
 - Add richer admin features such as drag-and-drop section editing
 - Deploy the app to a live hosting platform
+
+## Deployment
+
+The frontend and backend are deployed as two separate web services.
+
+1. Deploy `frontend/` as a Next.js application.
+2. Deploy `backend/` as a Node.js application with `npm run build` and `npm start`.
+3. Set `BACKEND_URL` on the frontend to the public backend URL, for example `https://portfolio-api.example.com`.
+4. Set `PORT`, `ADMIN_PASSWORD`, and `ADMIN_TOKEN` on the backend.
+5. Restart the backend after changing `ADMIN_PASSWORD` or `ADMIN_TOKEN`.
+
+For local setup, copy `.env.example` to `.env` and replace the example admin values.

@@ -5,8 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
-    "postinstall": "tailwindcss init -p"
+    "start": "next start"
   },
   "dependencies": {
     "clsx": "^2.1.1",
